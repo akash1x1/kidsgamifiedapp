@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Detective - Fun Mystery Solving Game</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #FF9A9E 0%, #FAD0C4 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #2d3436;
+    background-image: url('https://www.vhv.rs/file/max/6/65736_kids-background-png.png');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    width: 90%;
+    text-align: center;
+    border: 4px solid #FF6B6B;
+}
+
+header {
+    margin-bottom: 2rem;
+    border-bottom: 3px solid #FF6B6B;
+    padding-bottom: 1rem;
+}
+
+h1 {
+    color: #FF6B6B;
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    letter-spacing: 2px;
+}
+
+.score-container {
+    font-size: 1.4rem;
+    color: #4ECDC4;
+    font-weight: bold;
+}
+
+.difficulty-select {
+    margin-bottom: 2rem;
+}
+
+h2 {
+    color: #FF6B6B;
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+}
+
+h3 {
+    color: #4ECDC4;
+    margin: 1rem 0;
+    font-size: 1.6rem;
+}
+
+button {
+    background: #4ECDC4;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    margin: 0.5rem;
+    border-radius: 25px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    background: #45B7AF;
+    box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+}
+
+.difficulty-btn {
+    background: #FFE66D;
+    color: #2d3436;
+    border: 3px solid #FF6B6B;
+}
+
+.difficulty-btn:hover {
+    background: #FF6B6B;
+    color: white;
+}
+
+.mystery-container {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin-bottom: 1.5rem;
+    border: 3px solid #4ECDC4;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.mystery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #FFE66D;
+}
+
+.timer-container {
+    font-size: 1.4rem;
+    color: #FF6B6B;
+    font-weight: bold;
+}
+
+.mystery-content {
+    text-align: left;
+    line-height: 1.8;
+}
+
+#mystery-text {
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+    color: #2d3436;
+}
+
+.clue-container {
+    background: #FFE66D;
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 2px solid #FF6B6B;
+}
+
+#clues-list {
+    list-style: none;
+    padding-left: 1rem;
+}
+
+#clues-list li {
+    margin: 0.8rem 0;
+    position: relative;
+    font-size: 1.1rem;
+    color: #2d3436;
+}
+
+#clues-list li::before {
+    content: "🔍";
+    position: absolute;
+    left: -1.5rem;
+    font-size: 1.2rem;
+}
+
+.solution-area {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+#answer-input {
+    background: white;
+    border: 3px solid #4ECDC4;
+    color: #2d3436;
+    padding: 1rem;
+    border-radius: 25px;
+    font-size: 1.2rem;
+    width: 250px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#answer-input::placeholder {
+    color: #95A5A6;
+}
+
+.feedback {
+    margin: 1.5rem 0;
+}
+
+.feedback-content {
+    background: #FFE66D;
+    padding: 2rem;
+    border-radius: 15px;
+    border: 3px solid #FF6B6B;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#feedback-text {
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
+}
+
+#explanation-text {
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+    color: #2d3436;
+    font-size: 1.1rem;
+}
+
+.game-over {
+    animation: fadeIn 0.5s ease-in;
+}
+
+.game-over-content {
+    background: #FFE66D;
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: 3px solid #FF6B6B;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .container {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    .solution-area {
+        flex-direction: column;
+    }
+
+    #answer-input {
+        width: 100%;
+    }
+
+    button {
+        width: 100%;
+        margin: 0.5rem 0;
+    }
+} 
+
+
+.nav-buttons {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.nav-buttons a {
+    text-decoration: none;
+    font-size: 20px;
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 15px;
+    border-radius: 5px;
+    
+}
+
+#home{
+    margin-right: 10px;
+}
+
+.nav-buttons a:hover{
+    background: rgba(255, 0, 0, 0.5);
+}
+    </style>
+</head>
+<body>
+    <div class="nav-buttons">
+        <a href="javascript:history.back()">&#8592; Back</a>
+        <a href="/ageselection"id ="home">&#8962; Home</a>
+    </div>
+    <div class="container">
+        <header>
+            <h1>Math Detective 🕵️‍♂️</h1>
+            <div class="score-container">
+                <span>Detective Points: </span>
+                <span id="score">0</span>
+            </div>
+        </header>
+
+        <div class="game-setup">
+            <div class="difficulty-select">
+                <h2>Choose Your Detective Level</h2>
+                <button class="difficulty-btn" data-level="easy">Junior Detective 🌟</button>
+                <button class="difficulty-btn" data-level="medium">Senior Detective 🌟🌟</button>
+                <button class="difficulty-btn" data-level="hard">Master Detective 🌟🌟🌟</button>
+            </div>
+        </div>
+
+        <div class="game-area" style="display: none;">
+            <div class="mystery-container">
+                <div class="mystery-header">
+                    <h2>Case #<span id="case-number">1</span> 🎯</h2>
+                    <div class="timer-container">
+                        <span>Time Left: </span>
+                        <span id="timer">60</span>
+                    </div>
+                </div>
+                <div class="mystery-content">
+                    <p id="mystery-text"></p>
+                    <div class="clue-container">
+                        <h3>Clues: 🔍</h3>
+                        <ul id="clues-list"></ul>
+                    </div>
+                </div>
+            </div>
+            <div class="solution-area">
+                <input type="number" id="answer-input" placeholder="Enter your solution...">
+                <button id="solve-btn">Solve Mystery! 🎉</button>
+            </div>
+        </div>
+
+        <div class="feedback" style="display: none;">
+            <div class="feedback-content">
+                <h2 id="feedback-text"></h2>
+                <p id="explanation-text"></p>
+                <button id="next-case">Next Case ➡️</button>
+            </div>
+        </div>
+
+        <div class="game-over" style="display: none;">
+            <div class="game-over-content">
+                <h2>Case Closed! 🎉</h2>
+                <p>You've solved <span id="cases-solved">0</span> out of 5 mysteries! 🏆</p>
+                <p>Your final detective score: <span id="final-score">0</span> ⭐</p>
+                <button id="play-again">Take New Cases! 🎮</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        class MathDetective {
+    constructor() {
+        this.score = 0;
+        this.currentCase = 1;
+        this.timer = null;
+        this.timeLeft = 60;
+        this.difficulty = 'easy';
+        this.casesSolved = 0;
+        this.maxCases = 5;
+
+        this.initializeElements();
+        this.addEventListeners();
+    }
+
+    initializeElements() {
+        this.gameSetup = document.querySelector('.game-setup');
+        this.gameArea = document.querySelector('.game-area');
+        this.feedback = document.querySelector('.feedback');
+        this.gameOver = document.querySelector('.game-over');
+        this.scoreElement = document.getElementById('score');
+        this.caseNumberElement = document.getElementById('case-number');
+        this.timerElement = document.getElementById('timer');
+        this.mysteryText = document.getElementById('mystery-text');
+        this.cluesList = document.getElementById('clues-list');
+        this.answerInput = document.getElementById('answer-input');
+        this.feedbackText = document.getElementById('feedback-text');
+        this.explanationText = document.getElementById('explanation-text');
+        this.finalScoreElement = document.getElementById('final-score');
+        this.casesSolvedElement = document.getElementById('cases-solved');
+    }
+
+    addEventListeners() {
+        document.querySelectorAll('.difficulty-btn').forEach(btn => {
+            btn.addEventListener('click', () => this.startGame(btn.dataset.level));
+        });
+
+        document.getElementById('solve-btn').addEventListener('click', () => {
+            this.checkAnswer(parseInt(this.answerInput.value));
+        });
+
+        document.getElementById('next-case').addEventListener('click', () => {
+            this.nextCase();
+        });
+
+        document.getElementById('play-again').addEventListener('click', () => {
+            this.resetGame();
+        });
+
+        this.answerInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                this.checkAnswer(parseInt(this.answerInput.value));
+            }
+        });
+    }
+
+    startGame(difficulty) {
+        this.difficulty = difficulty;
+        this.gameSetup.style.display = 'none';
+        this.gameArea.style.display = 'block';
+        this.generateMystery();
+        this.startTimer();
+    }
+
+    generateMystery() {
+        const mystery = this.getMysteryByDifficulty();
+        this.mysteryText.textContent = mystery.description;
+        this.cluesList.innerHTML = '';
+        mystery.clues.forEach(clue => {
+            const li = document.createElement('li');
+            li.textContent = clue;
+            this.cluesList.appendChild(li);
+        });
+        this.currentMystery = mystery;
+        this.answerInput.value = '';
+        this.answerInput.focus();
+    }
+
+    getMysteryByDifficulty() {
+        const mysteries = {
+            easy: [
+                {
+                    description: "The Cookie Jar Mystery: Someone ate all the cookies! There were 24 cookies in the jar. Each person took 3 cookies. How many people ate cookies?",
+                    clues: [
+                        "The jar was full with 24 cookies",
+                        "Everyone took exactly 3 cookies",
+                        "The jar is now empty"
+                    ],
+                    answer: 8,
+                    explanation: "To find how many people ate cookies, divide the total number of cookies (24) by the number of cookies each person took (3). 24 ÷ 3 = 8 people."
+                },
+                {
+                    description: "The Birthday Party Mystery: A birthday party has 15 kids. Each kid gets 2 balloons. How many balloons are needed in total?",
+                    clues: [
+                        "There are 15 kids at the party",
+                        "Each kid gets 2 balloons",
+                        "No one should be left without balloons"
+                    ],
+                    answer: 30,
+                    explanation: "Multiply the number of kids (15) by the number of balloons each kid gets (2). 15 × 2 = 30 balloons needed."
+                }
+            ],
+            medium: [
+                {
+                    description: "The Treasure Map Mystery: A treasure chest contains 100 coins. The coins are divided equally among 5 pirates. How many coins does each pirate get?",
+                    clues: [
+                        "Total coins: 100",
+                        "Number of pirates: 5",
+                        "Coins must be divided equally"
+                    ],
+                    answer: 20,
+                    explanation: "Divide the total coins (100) by the number of pirates (5). 100 ÷ 5 = 20 coins per pirate."
+                },
+                {
+                    description: "The Garden Mystery: A garden has 3 rows of flowers. Each row has 12 flowers. How many flowers are there in total?",
+                    clues: [
+                        "3 rows of flowers",
+                        "12 flowers per row",
+                        "All rows are complete"
+                    ],
+                    answer: 36,
+                    explanation: "Multiply the number of rows (3) by the number of flowers per row (12). 3 × 12 = 36 total flowers."
+                }
+            ],
+            hard: [
+                {
+                    description: "The Time Travel Mystery: A time machine can travel 60 years per hour. How many hours does it take to travel 300 years?",
+                    clues: [
+                        "Speed: 60 years per hour",
+                        "Total distance: 300 years",
+                        "Speed is constant"
+                    ],
+                    answer: 5,
+                    explanation: "Divide the total years (300) by the speed (60 years per hour). 300 ÷ 60 = 5 hours."
+                },
+                {
+                    description: "The Library Mystery: A library has 4 shelves. Each shelf can hold 25 books. If there are 80 books, how many shelves are completely full?",
+                    clues: [
+                        "Total books: 80",
+                        "Books per shelf: 25",
+                        "Only count completely full shelves"
+                    ],
+                    answer: 3,
+                    explanation: "Divide the total books (80) by books per shelf (25). 80 ÷ 25 = 3 full shelves with 5 books remaining."
+                }
+            ]
+        };
+
+        const difficultyMysteries = mysteries[this.difficulty];
+        return difficultyMysteries[Math.floor(Math.random() * difficultyMysteries.length)];
+    }
+
+    checkAnswer(selectedAnswer) {
+        const isCorrect = selectedAnswer === this.currentMystery.answer;
+        clearInterval(this.timer);
+
+        if (isCorrect) {
+            this.score += 20;
+            this.casesSolved++;
+            this.scoreElement.textContent = this.score;
+            this.feedbackText.textContent = 'Case Solved! 🕵️‍♂️';
+            this.feedbackText.style.color = '#00b894';
+            this.explanationText.textContent = this.currentMystery.explanation;
+        } else {
+            this.feedbackText.textContent = 'Not Quite Right... Try Again! 🔍';
+            this.feedbackText.style.color = '#ff7675';
+            this.explanationText.textContent = 'Think carefully about the clues and try again!';
+        }
+
+        this.feedback.style.display = 'block';
+        this.answerInput.value = '';
+    }
+
+    nextCase() {
+        this.feedback.style.display = 'none';
+        this.timeLeft = 60;
+        this.timerElement.textContent = this.timeLeft;
+        this.currentCase++;
+        this.caseNumberElement.textContent = this.currentCase;
+        
+        if (this.currentCase > this.maxCases) {
+            this.endGame();
+        } else {
+            this.generateMystery();
+            this.startTimer();
+        }
+    }
+
+    startTimer() {
+        this.timer = setInterval(() => {
+            this.timeLeft--;
+            this.timerElement.textContent = this.timeLeft;
+            
+            if (this.timeLeft <= 0) {
+                clearInterval(this.timer);
+                this.checkAnswer(null);
+            }
+        }, 1000);
+    }
+
+    endGame() {
+        this.gameArea.style.display = 'none';
+        this.feedback.style.display = 'none';
+        this.gameOver.style.display = 'block';
+        this.finalScoreElement.textContent = this.score;
+        this.casesSolvedElement.textContent = this.casesSolved;
+    }
+
+    resetGame() {
+        this.score = 0;
+        this.currentCase = 1;
+        this.casesSolved = 0;
+        this.scoreElement.textContent = '0';
+        this.caseNumberElement.textContent = '1';
+        this.gameOver.style.display = 'none';
+        this.gameSetup.style.display = 'block';
+    }
+}
+
+// Initialize the game when the page loads
+window.addEventListener('load', () => {
+    new MathDetective();
+}); 
+    </script>
+</body>
+</html> 

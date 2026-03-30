@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Race Adventure!</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #FFB6C1, #87CEEB);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('https://www.vhv.rs/file/max/6/65736_kids-background-png.png');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    width: 90%;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+h1 {
+    color: #0083b0;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.score-container {
+    font-size: 1.5rem;
+    color: #00b4db;
+    font-weight: bold;
+}
+
+.game-area {
+    text-align: center;
+}
+
+.race-track {
+    background: linear-gradient(to right, #f8f9fa, #e9ecef);
+    border: 4px solid #0083b0;
+    border-radius: 10px;
+    height: 100px;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.player {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2.5rem;
+    transition: left 0.5s ease;
+}
+
+.finish-line {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2.5rem;
+}
+
+.question-box {
+    background-color: #fff;
+    border: 3px solid #00b4db;
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#question {
+    font-size: 2rem;
+    color: #2d3436;
+}
+
+.answer-box {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+#answer {
+    font-size: 1.5rem;
+    padding: 0.5rem 1rem;
+    border: 3px solid #00b4db;
+    border-radius: 10px;
+    width: 200px;
+    text-align: center;
+}
+
+#answer:focus {
+    outline: none;
+    border-color: #0083b0;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+button {
+    background-color: #00b4db;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background-color: #0083b0;
+}
+
+#submitBtn {
+    background-color: #28a745;
+}
+
+#submitBtn:hover {
+    background-color: #218838;
+}
+
+footer {
+    text-align: center;
+    margin-top: 2rem;
+    color: #666;
+}
+
+/* Animation for correct/incorrect answers */
+@keyframes correct {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes incorrect {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+}
+
+.correct {
+    animation: correct 0.5s ease;
+}
+
+.incorrect {
+    animation: incorrect 0.5s ease;
+}
+
+/* Victory animation */
+@keyframes victory {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.victory {
+    animation: victory 1s ease infinite;
+} 
+
+.nav-buttons {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.nav-buttons a {
+    text-decoration: none;
+    font-size: 20px;
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+#home{
+    margin-right: 10px;
+}
+
+.nav-buttons a:hover{
+    background: rgba(255, 0, 0, 0.5);
+}
+    </style>
+</head>
+<body>
+    <div class="nav-buttons">
+        <a href="javascript:history.back()">&#8592; Back</a>
+        <a href="/ageselection"id ="home">&#8962; Home</a>
+    </div>
+    <div class="container">
+        <header>
+            <h1>🚀 Math Race Adventure 🚀</h1>
+            <div class="score-container">
+                <span>Score: </span>
+                <span id="score">0</span>
+            </div>
+        </header>
+
+        <main>
+            <div class="game-area">
+                <div class="race-track">
+                    <div class="player" id="player">🚀</div>
+                    <div class="finish-line">🌍</div>
+                </div>
+
+                <div class="question-box">
+                    <p id="question">Ready to race?</p>
+                </div>
+
+                <div class="answer-box">
+                    <input type="number" id="answer" placeholder="Enter your answer" min="0">
+                    <button id="submitBtn" onclick="checkAnswer()">Submit</button>
+                </div>
+
+                <div class="controls">
+                    <button id="startBtn" onclick="startGame()">Start Race</button>
+                    <button id="nextBtn" onclick="nextQuestion()" style="display: none;">Next Question</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Made with ❤️ for kids aged 5-8</p>
+        </footer>
+    </div>
+    <script>
+        let currentQuestion = null;
+let score = 0;
+let gameStarted = false;
+let playerPosition = 0;
+const FINISH_POSITION = 700; // pixels from start
+
+// Text-to-speech function
+function speak(text) {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 0.9; // Slightly slower for kids
+    utterance.pitch = 1.1; // Slightly higher pitch
+    window.speechSynthesis.speak(utterance);
+}
+
+// Math operations appropriate for kids aged 5-8
+const operations = [
+    {
+        name: 'Addition',
+        generate: () => {
+            const num1 = Math.floor(Math.random() * 10) + 1;
+            const num2 = Math.floor(Math.random() * 10) + 1;
+            return {
+                question: `${num1} + ${num2} = ?`,
+                answer: num1 + num2
+            };
+        }
+    },
+    {
+        name: 'Subtraction',
+        generate: () => {
+            const num1 = Math.floor(Math.random() * 10) + 1;
+            const num2 = Math.floor(Math.random() * num1) + 1;
+            return {
+                question: `${num1} - ${num2} = ?`,
+                answer: num1 - num2
+            };
+        }
+    },
+    {
+        name: 'Multiplication',
+        generate: () => {
+            const num1 = Math.floor(Math.random() * 5) + 1;
+            const num2 = Math.floor(Math.random() * 5) + 1;
+            return {
+                question: `${num1} × ${num2} = ?`,
+                answer: num1 * num2
+            };
+        }
+    },
+    {
+        name: 'Division',
+        generate: () => {
+            const num2 = Math.floor(Math.random() * 5) + 1;
+            const answer = Math.floor(Math.random() * 5) + 1;
+            const num1 = num2 * answer;
+            return {
+                question: `${num1} ÷ ${num2} = ?`,
+                answer: answer
+            };
+        }
+    }
+];
+
+function startGame() {
+    gameStarted = true;
+    score = 0;
+    playerPosition = 0;
+    document.getElementById('score').textContent = score;
+    document.getElementById('startBtn').style.display = 'none';
+    updatePlayerPosition();
+    nextQuestion();
+}
+
+function updatePlayerPosition() {
+    const player = document.getElementById('player');
+    player.style.left = `${playerPosition}px`;
+}
+
+function nextQuestion() {
+    const operation = operations[Math.floor(Math.random() * operations.length)];
+    currentQuestion = operation.generate();
+    
+    document.getElementById('question').textContent = currentQuestion.question;
+    document.getElementById('nextBtn').style.display = 'none';
+    document.getElementById('answer').value = '';
+    document.getElementById('answer').focus();
+
+    // Speak the question
+    speak(currentQuestion.question);
+}
+
+function checkAnswer() {
+    const answerInput = document.getElementById('answer');
+    const userAnswer = parseInt(answerInput.value);
+    const isCorrect = userAnswer === currentQuestion.answer;
+    
+    if (isCorrect) {
+        score += 10;
+        playerPosition += 100;
+        document.getElementById('score').textContent = score;
+        answerInput.classList.add('correct');
+        playSound('correct');
+        speak('Correct! Great job!');
+        
+        if (playerPosition >= FINISH_POSITION) {
+            playerPosition = FINISH_POSITION;
+            document.getElementById('player').classList.add('victory');
+            speak('Congratulations! You won the race!');
+            gameStarted = false;
+            document.getElementById('startBtn').style.display = 'block';
+            document.getElementById('startBtn').textContent = 'Play Again';
+        }
+    } else {
+        answerInput.classList.add('incorrect');
+        playSound('incorrect');
+        speak('Try again!');
+    }
+    
+    updatePlayerPosition();
+    document.getElementById('nextBtn').style.display = 'block';
+}
+
+function playSound(type) {
+    const audio = new Audio();
+    audio.src = type === 'correct' 
+        ? 'https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3'
+        : 'https://assets.mixkit.co/active_storage/sfx/2014/2014-preview.mp3';
+    audio.play().catch(() => {}); // Ignore errors if audio can't play
+}
+
+// Add keyboard support
+document.addEventListener('keydown', (event) => {
+    if (!gameStarted) return;
+    
+    if (event.key === 'Enter') {
+        checkAnswer();
+    }
+}); 
+    </script>
+</body>
+</html> 

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAMIFIED LEARNING APP</title>
+   <style>body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f7f7f7;
+    margin: 0;
+    padding: 0;
+    background-image: url('https://i.pinimg.com/originals/36/b6/85/36b6858a4f1393a1ac7899aee6222fad.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+.container {
+    padding: 40px;
+}
+
+h1 {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.selection-box {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    display: inline-block;
+    text-align: center;
+}
+
+h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.radio-container {
+    display: block;
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    font-size: 18px;
+    user-select: none;
+}
+
+.radio-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.checkmark {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    height: 20px;
+    width: 20px;
+    background-color: #ddd;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.radio-container input:checked ~ .checkmark {
+    background-color: #4CAF50;
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.radio-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.radio-container .checkmark:after {
+    left: 7px;
+    top: 3px;
+    width: 6px;
+    height: 12px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+}
+
+.submit-btn {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #45a049;
+}
+
+
+.logout-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+    background: rgb(255, 0, 0);
+}
+
+.logout-btn:hover {
+    background: rgb(156, 0, 0);
+}
+
+</style>
+</head>
+<body>
+
+
+    <button class="logout-btn" onclick="logout()">Logout</button>
+
+<script>
+    function logout() {
+        window.location.href = "/"; // Update with your actual logout link
+    }
+</script>
+
+
+    <div class="container">
+        <h1>GAMIFIED LEARNING APP</h1>
+        <div class="selection-box">
+            <h2>Select Your Age Group</h2>
+            <form id="ageForm">
+                <label class="radio-container">
+                    <input type="radio" name="ageGroup" value="5-8">
+                    5-8 Age Group
+                    <span class="checkmark"></span>
+                </label>
+
+                <label class="radio-container">
+                    <input type="radio" name="ageGroup" value="9-12">
+                    9-12 Age Group
+                    <span class="checkmark"></span>
+                </label>
+
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("ageForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent form submission
+            
+            let selectedAgeGroup = document.querySelector('input[name="ageGroup"]:checked');
+            if (selectedAgeGroup) {
+                if (selectedAgeGroup.value === "5-8") {
+                    window.location.href = "age1"; // Update with your actual page link
+                } else if (selectedAgeGroup.value === "9-12") {
+                    window.location.href = "age2"; // Update with your actual page link
+                }
+            } else {
+                alert("Please select an age group before submitting.");
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Adventure</title>
+   <style>* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Comic Neue', cursive;
+}
+
+body {
+    background: linear-gradient(135deg, #ffd3a5 0%, #fd6585 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('https://www.vhv.rs/file/max/6/65736_kids-background-png.png');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    width: 90%;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+h1 {
+    color: #fd6585;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.score-container {
+    font-size: 1.5rem;
+    color: #ffd3a5;
+    font-weight: bold;
+}
+
+.game-container {
+    text-align: center;
+}
+
+.welcome-screen h2 {
+    color: #fd6585;
+    margin-bottom: 1.5rem;
+}
+
+.character-selection {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.character {
+    font-size: 4rem;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    padding: 1rem;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.character:hover {
+    transform: scale(1.1);
+}
+
+.animal-container {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    min-height: 300px;
+}
+
+.animal-clue {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: #fd6585;
+    margin-bottom: 1.5rem;
+    font-weight: bold;
+}
+
+.animal-image {
+    font-size: 5rem;
+    margin: 1rem 0;
+    min-height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.options-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.option {
+    padding: 1rem;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 10px;
+    background-color: #ffd3a5;
+    color: #fd6585;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    font-weight: bold;
+}
+
+.option:hover {
+    transform: scale(1.05);
+    background-color: #fd6585;
+    color: white;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background-color: #fd6585;
+    transition: width 0.3s ease;
+}
+
+.hint-container {
+    margin-bottom: 1rem;
+}
+
+#hintButton {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    background-color: #ffd3a5;
+    color: #fd6585;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    font-weight: bold;
+}
+
+#hintButton:hover {
+    transform: scale(1.05);
+    background-color: #fd6585;
+    color: white;
+}
+
+.result-screen {
+    padding: 2rem;
+}
+
+.result-screen h2 {
+    color: #fd6585;
+    margin-bottom: 1rem;
+}
+
+.achievement {
+    font-size: 2rem;
+    margin: 1rem 0;
+}
+
+#playAgain {
+    margin-top: 1.5rem;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    background-color: #ffd3a5;
+    color: #fd6585;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    font-weight: bold;
+}
+
+#playAgain:hover {
+    transform: scale(1.05);
+    background-color: #fd6585;
+    color: white;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Animation for correct/incorrect answers */
+@keyframes correct {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes incorrect {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+}
+
+.correct {
+    animation: correct 0.5s ease;
+    background-color: #81b29a !important;
+    color: white !important;
+}
+
+.incorrect {
+    animation: incorrect 0.5s ease;
+    background-color: #e07a5f !important;
+    color: white !important;
+}
+
+/* Animal image animation */
+@keyframes bounce {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+.animal-image {
+    animation: bounce 2s infinite;
+} 
+
+.nav-buttons {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.nav-buttons a {
+    text-decoration: none;
+    font-size: 20px;
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+#home{
+    margin-right: 10px;
+}
+
+.nav-buttons a:hover{
+    background: rgba(255, 0, 0, 0.5);
+}
+
+
+</style>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="nav-buttons">
+        <a href="javascript:history.back()">&#8592; Back</a>
+        <a href="/ageselection"id ="home">&#8962; Home</a>
+    </div>
+    <div class="container">
+        <header>
+            <h1>🦁 Animal Adventure 🐘</h1>
+            <div class="score-container">
+                <span>Points: </span>
+                <span id="score">0</span>
+            </div>
+        </header>
+
+        <div class="game-container">
+            <div class="welcome-screen" id="welcomeScreen">
+                <h2>Welcome to Animal Adventure!</h2>
+                <p>Choose your animal friend to start guessing!</p>
+                <div class="character-selection">
+                    <div class="character" data-character="zebra">🦓</div>
+                    <div class="character" data-character="panda">🐼</div>
+                    <div class="character" data-character="giraffe">🦒</div>
+                </div>
+            </div>
+
+            <div class="game-screen hidden" id="gameScreen">
+                <div class="animal-container">
+                    <div class="animal-clue" id="animalClue"></div>
+                    <div class="animal-image" id="animalImage"></div>
+                </div>
+                <div class="options-container">
+                    <button class="option" data-index="0"></button>
+                    <button class="option" data-index="1"></button>
+                    <button class="option" data-index="2"></button>
+                    <button class="option" data-index="3"></button>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <div class="hint-container">
+                    <button id="hintButton">💡 Get a Hint</button>
+                </div>
+            </div>
+
+            <div class="result-screen hidden" id="resultScreen">
+                <h2>Amazing Guessing! 🌟</h2>
+                <p>You earned <span id="finalScore">0</span> points!</p>
+                <div class="achievement" id="achievement"></div>
+                <button id="playAgain">Play Again</button>
+            </div>
+        </div>
+    </div>
+    <script>// Game state
+        let currentAnimal = 0;
+        let score = 0;
+        let selectedCharacter = '';
+        let animals = [];
+        let speechSynthesis = window.speechSynthesis;
+        let currentUtterance = null;
+        
+        // Animals and clues for different difficulty levels
+        const animalBank = {
+            beginner: [
+                {
+                    clue: "I have black and white stripes and I run fast!",
+                    emoji: "🦓",
+                    options: ["zebra", "horse", "cow", "deer"],
+                    correct: 0,
+                    hint: "I live in Africa and have stripes like a barcode!"
+                },
+                {
+                    clue: "I have a long neck and eat leaves from tall trees.",
+                    emoji: "🦒",
+                    options: ["giraffe", "elephant", "camel", "horse"],
+                    correct: 0,
+                    hint: "I'm the tallest animal in the world!"
+                }
+            ],
+            intermediate: [
+                {
+                    clue: "I'm black and white, love bamboo, and live in China.",
+                    emoji: "🐼",
+                    options: ["panda", "bear", "raccoon", "koala"],
+                    correct: 0,
+                    hint: "I'm a bear that eats bamboo!"
+                },
+                {
+                    clue: "I have a trunk and big ears, and I'm very strong!",
+                    emoji: "🐘",
+                    options: ["elephant", "rhino", "hippo", "buffalo"],
+                    correct: 0,
+                    hint: "I'm the largest land animal!"
+                }
+            ],
+            advanced: [
+                {
+                    clue: "I'm the king of the jungle and have a big mane.",
+                    emoji: "🦁",
+                    options: ["lion", "tiger", "leopard", "cheetah"],
+                    correct: 0,
+                    hint: "I'm called the king of the jungle!"
+                },
+                {
+                    clue: "I'm a bird that can't fly but I'm a great swimmer.",
+                    emoji: "🐧",
+                    options: ["penguin", "duck", "ostrich", "seagull"],
+                    correct: 0,
+                    hint: "I live in Antarctica and waddle when I walk!"
+                }
+            ]
+        };
+        
+        // DOM Elements
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const gameScreen = document.getElementById('gameScreen');
+        const resultScreen = document.getElementById('resultScreen');
+        const animalClueElement = document.getElementById('animalClue');
+        const animalImageElement = document.getElementById('animalImage');
+        const optionsContainer = document.querySelector('.options-container');
+        const scoreElement = document.getElementById('score');
+        const progressElement = document.getElementById('progress');
+        const finalScoreElement = document.getElementById('finalScore');
+        const playAgainButton = document.getElementById('playAgain');
+        const hintButton = document.getElementById('hintButton');
+        const achievementElement = document.getElementById('achievement');
+        
+        // Speech synthesis setup
+        function speak(text, rate = 0.9) {
+            // Cancel any ongoing speech
+            if (currentUtterance) {
+                speechSynthesis.cancel();
+            }
+        
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = rate;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            // Get available voices and select an English voice
+            const voices = speechSynthesis.getVoices();
+            const englishVoice = voices.find(voice => voice.lang.includes('en'));
+            if (englishVoice) {
+                utterance.voice = englishVoice;
+            }
+        
+            currentUtterance = utterance;
+            speechSynthesis.speak(utterance);
+        }
+        
+        // Character selection
+        document.querySelectorAll('.character').forEach(character => {
+            character.addEventListener('click', () => {
+                selectedCharacter = character.dataset.character;
+                speak("Welcome to Animal Adventure! Let's start guessing animals!");
+                startGame();
+            });
+        });
+        
+        // Start game function
+        function startGame() {
+            welcomeScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
+            resultScreen.classList.add('hidden');
+            
+            // Mix animals from different levels
+            animals = [
+                ...animalBank.beginner,
+                ...animalBank.intermediate,
+                ...animalBank.advanced
+            ].sort(() => Math.random() - 0.5).slice(0, 6);
+            
+            currentAnimal = 0;
+            score = 0;
+            updateScore();
+            showAnimal();
+        }
+        
+        // Show animal function
+        function showAnimal() {
+            if (currentAnimal >= animals.length) {
+                showResults();
+                return;
+            }
+        
+            const animal = animals[currentAnimal];
+            animalClueElement.textContent = animal.clue;
+            animalImageElement.textContent = animal.emoji;
+            
+            // Update progress bar
+            progressElement.style.width = `${(currentAnimal / animals.length) * 100}%`;
+            
+            // Update options
+            animal.options.forEach((option, index) => {
+                const button = optionsContainer.children[index];
+                button.textContent = option;
+                button.classList.remove('correct', 'incorrect');
+                button.disabled = false;
+                button.onclick = () => checkAnswer(index);
+            });
+        
+            // Reset hint button
+            hintButton.disabled = false;
+            hintButton.textContent = "💡 Get a Hint";
+        
+            // Speak the clue
+            speak(animal.clue);
+        }
+        
+        // Check answer function
+        function checkAnswer(selectedIndex) {
+            const animal = animals[currentAnimal];
+            const buttons = optionsContainer.children;
+            
+            // Disable all buttons
+            Array.from(buttons).forEach(button => button.disabled = true);
+            hintButton.disabled = true;
+            
+            // Show correct/incorrect
+            if (selectedIndex === animal.correct) {
+                buttons[selectedIndex].classList.add('correct');
+                score += 10;
+                updateScore();
+                createConfetti();
+                speak("Correct! Well done!");
+            } else {
+                buttons[selectedIndex].classList.add('incorrect');
+                buttons[animal.correct].classList.add('correct');
+                speak("Not quite right. The correct answer was " + animal.options[animal.correct]);
+            }
+            
+            // Move to next animal after delay
+            setTimeout(() => {
+                currentAnimal++;
+                showAnimal();
+            }, 2000);
+        }
+        
+        // Update score function
+        function updateScore() {
+            scoreElement.textContent = score;
+        }
+        
+        // Show results function
+        function showResults() {
+            gameScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            finalScoreElement.textContent = score;
+            
+            // Show achievement based on score
+            let achievement = "🌟";
+            if (score >= 60) {
+                achievement = "🌟🌟🌟 Animal Expert!";
+                speak("Congratulations! You're an Animal Expert!");
+            } else if (score >= 40) {
+                achievement = "🌟🌟 Great Animal Friend!";
+                speak("Great job! You're a Great Animal Friend!");
+            } else {
+                speak("Good try! Keep practicing!");
+            }
+            achievementElement.textContent = achievement;
+        }
+        
+        // Play again button
+        playAgainButton.addEventListener('click', () => {
+            speak("Let's play again!");
+            welcomeScreen.classList.remove('hidden');
+            resultScreen.classList.add('hidden');
+        });
+        
+        // Hint button functionality
+        hintButton.addEventListener('click', () => {
+            const animal = animals[currentAnimal];
+            hintButton.textContent = animal.hint;
+            hintButton.disabled = true;
+            speak(animal.hint);
+        });
+        
+        // Add confetti effect for correct answers
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.opacity = Math.random();
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+        
+        // Initialize voices when they're loaded
+        speechSynthesis.onvoiceschanged = () => {
+            const voices = speechSynthesis.getVoices();
+            const englishVoice = voices.find(voice => voice.lang.includes('en'));
+            if (englishVoice) {
+                console.log('Voice loaded:', englishVoice.name);
+            }
+        };
+        
+        // Add confetti styles
+        const style = document.createElement('style');
+        style.textContent = `
+            .confetti {
+                position: fixed;
+                top: -10px;
+                width: 10px;
+                height: 10px;
+                animation: fall linear forwards;
+            }
+            
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(360deg);
+                }
+            }
+        `;
+        document.head.appendChild(style); </script>
+</body>
+</html> 

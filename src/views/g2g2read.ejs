@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentence Builder</title>
+  <style>body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-image: url('https://www.vhv.rs/file/max/6/65736_kids-background-png.png');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+  }
+  
+  .container {
+    text-align: center;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  h1 {
+    color: #ff0000;
+
+  }
+  
+  .game-area {
+    margin-top: 20px;
+  }
+  
+  .image-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+  
+  .sentence-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+    min-height: 50px;
+    border: 2px dashed #000000;
+    border-radius: 10px;
+    padding: 10px;
+  }
+  
+  .word-bank {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+  }
+  
+  .word {
+    background-color: #3c00ff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: grab;
+    user-select: none;
+  }
+  
+  .word:active {
+    cursor: grabbing;
+  }
+  
+  .feedback {
+    margin: 20px 0;
+    font-size: 1.2em;
+    font-weight: bold;
+  }
+  
+  button {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    margin: 5px;
+  }
+  
+  button#try-again {
+    background-color: #61e2ff;
+  }
+  
+  button.hidden {
+    display: none;
+  }
+  
+  /* Animations */
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+  
+  .shake {
+    animation: shake 0.5s;
+  }
+  
+  @keyframes glow {
+    0% { box-shadow: 0 0 5px #4caf50; }
+    100% { box-shadow: 0 0 20px #4caf50; }
+  }
+  
+  .glow {
+    animation: glow 1s;
+  }
+  button#show-solution {
+  background-color: #2196f3;
+}
+
+.nav-buttons {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.nav-buttons a {
+    text-decoration: none;
+    font-size: 20px;
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+#home{
+    margin-right: 10px;
+}
+
+.nav-buttons a:hover{
+    background: rgba(255, 0, 0, 0.5);
+}
+  </style>
+</head>
+<body>
+  <div class="nav-buttons">
+    <a href="javascript:history.back()">&#8592; Back</a>
+    <a href="/ageselection"id ="home">&#8962; Home</a>
+</div>
+    <div class="container">
+        <h1>Sentence Builder</h1>
+        <div class="game-area">
+          <div class="sentence-container" id="sentence-container"></div>
+          <div class="word-bank" id="word-bank"></div>
+          <div class="feedback" id="feedback"></div>
+          <button id="try-again" class="hidden">Try Again</button>
+          <button id="show-solution" class="hidden">Show Solution</button>
+          <button id="next-level" class="hidden">Next Level</button>
+        </div>
+    </div>
+ <script>const levels = [
+    { sentence: "The cat is sleeping.", words: ["cat", "The", "sleeping.", "is"] },
+    { sentence: "I love to play.", words: ["love", "I", "to", "play."] },
+    { sentence: "The sun is bright.", words: ["sun", "The", "bright.", "is"] },
+    { sentence: "She has a red ball.", words: ["has", "She", "a", "red", "ball."] },
+    { sentence: "We are going home.", words: ["are", "We", "going", "home."] },
+    { sentence: "The dog is barking.", words: ["dog", "The", "barking.", "is"] },
+    { sentence: "He likes ice cream.", words: ["likes", "He", "ice", "cream."] },
+    { sentence: "The bird is flying.", words: ["bird", "The", "flying.", "is"] },
+    { sentence: "They are playing.", words: ["are", "They", "playing."] },
+    { sentence: "The car is fast.", words: ["car", "The", "fast.", "is"] },
+    { sentence: "I see a big tree.", words: ["see", "I", "a", "big", "tree."] },
+    { sentence: "The baby is crying.", words: ["baby", "The", "crying.", "is"] },
+    { sentence: "She reads a book.", words: ["reads", "She", "a", "book."] },
+    { sentence: "The sky is blue.", words: ["sky", "The", "blue.", "is"] },
+    { sentence: "He runs very fast.", words: ["runs", "He", "very", "fast."] },
+    { sentence: "The cake is sweet.", words: ["cake", "The", "sweet.", "is"] },
+    { sentence: "We eat apples.", words: ["eat", "We", "apples."] },
+    { sentence: "The fish is swimming.", words: ["fish", "The", "swimming.", "is"] },
+    { sentence: "I have a new toy.", words: ["have", "I", "a", "new", "toy."] },
+    { sentence: "The flowers are pretty.", words: ["flowers", "The", "pretty.", "are"] }
+  ];
+  
+  let currentLevel = 0;
+  let sentenceContainer = document.getElementById("sentence-container");
+  let wordBank = document.getElementById("word-bank");
+  let feedback = document.getElementById("feedback");
+  let tryAgainButton = document.getElementById("try-again");
+  let showSolutionButton = document.getElementById("show-solution");
+  let nextLevelButton = document.getElementById("next-level");
+  let incorrectAttempts = 0;
+  
+  function loadLevel(level) {
+    sentenceContainer.innerHTML = "";
+    wordBank.innerHTML = "";
+    feedback.textContent = "";
+    tryAgainButton.classList.add("hidden");
+    showSolutionButton.classList.add("hidden");
+    nextLevelButton.classList.add("hidden");
+    incorrectAttempts = 0;
+  
+    levels[level].words.forEach(word => {
+      const wordElement = document.createElement("div");
+      wordElement.className = "word";
+      wordElement.textContent = word;
+      wordElement.draggable = true;
+      wordElement.addEventListener("dragstart", dragStart);
+      wordBank.appendChild(wordElement);
+    });
+  
+    sentenceContainer.addEventListener("dragover", dragOver);
+    sentenceContainer.addEventListener("drop", drop);
+  }
+  
+  function dragStart(event) {
+    event.dataTransfer.setData("text", event.target.textContent);
+  }
+  
+  function dragOver(event) {
+    event.preventDefault();
+  }
+  
+  function drop(event) {
+    event.preventDefault();
+    const word = event.dataTransfer.getData("text");
+    const wordElement = document.createElement("div");
+    wordElement.className = "word";
+    wordElement.textContent = word;
+    sentenceContainer.appendChild(wordElement);
+  
+    checkSentence();
+  }
+  
+  function checkSentence() {
+    const sentence = Array.from(sentenceContainer.children)
+      .map(word => word.textContent)
+      .join(" ");
+    if (sentence === levels[currentLevel].sentence) {
+      feedback.textContent = "Correct! Well done!";
+      feedback.style.color = "#4caf50";
+      sentenceContainer.classList.add("glow");
+      nextLevelButton.classList.remove("hidden");
+    } else {
+      incorrectAttempts++;
+      feedback.textContent = "Try again!";
+      feedback.style.color = "#ff6f61";
+      sentenceContainer.classList.add("shake");
+      tryAgainButton.classList.remove("hidden");
+      if (incorrectAttempts >= 2) {
+        showSolutionButton.classList.remove("hidden");
+      }
+      setTimeout(() => sentenceContainer.classList.remove("shake"), 500);
+    }
+  }
+  
+  tryAgainButton.addEventListener("click", () => {
+    loadLevel(currentLevel);
+  });
+  
+  showSolutionButton.addEventListener("click", () => {
+    sentenceContainer.innerHTML = "";
+    const solution = levels[currentLevel].sentence.split(" ");
+    solution.forEach(word => {
+      const wordElement = document.createElement("div");
+      wordElement.className = "word";
+      wordElement.textContent = word;
+      sentenceContainer.appendChild(wordElement);
+    });
+    feedback.textContent = "Here's the correct sentence!";
+    feedback.style.color = "#2196f3";
+    showSolutionButton.classList.add("hidden");
+    nextLevelButton.classList.remove("hidden");
+  });
+  
+  nextLevelButton.addEventListener("click", () => {
+    currentLevel++;
+    if (currentLevel < levels.length) {
+      loadLevel(currentLevel);
+    } else {
+      feedback.textContent = "You Win!";
+      nextLevelButton.classList.add("hidden");
+    }
+  });
+  
+  // Load the first level
+  loadLevel(currentLevel);</script>
+</body>
+</html>

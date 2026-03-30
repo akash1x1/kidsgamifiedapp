@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Alphabet Learning</title>
+    <style>
+       * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    overflow: hidden;
+    background-image: url('https://www.vhv.rs/file/max/6/65736_kids-background-png.png');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+.container {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 800px;
+    width: 95%;
+    max-height: 95vh;
+}
+
+h1 {
+    color: #ff6b6b;
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+.instructions {
+    background-color: #fff3e0;
+    padding: 0.5rem;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+}
+
+#instruction-text {
+    font-size: 1rem;
+    color: #ff8f00;
+    margin-bottom: 0.5rem;
+}
+
+.letter-display {
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+}
+
+#current-letter {
+    font-size: 4rem;
+    color: #4ecdc4;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 0.5rem;
+}
+
+.controls {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+button {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    background-color: #4ecdc4;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background-color: #45b7ae;
+}
+
+.listen-btn {
+    background-color: #ff9f43;
+    margin: 0.25rem auto;
+}
+
+.listen-btn:hover {
+    background-color: #ff8f00;
+}
+
+.options-container {
+    margin-bottom: 1rem;
+}
+
+.options-instruction {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.option {
+    padding: 0.75rem;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    font-size: 1.25rem;
+}
+
+.option:hover {
+    transform: scale(1.05);
+    background-color: #e9ecef;
+}
+
+.score {
+    font-size: 1rem;
+    color: #ff6b6b;
+}
+
+.correct {
+    background-color: #4ecdc4 !important;
+    color: white;
+}
+
+.wrong {
+    background-color: #ff6b6b !important;
+    color: white;
+}
+
+.fa-volume-up {
+    font-size: 1rem;
+} 
+
+.nav-buttons {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.nav-buttons a {
+    text-decoration: none;
+    font-size: 20px;
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+#home{
+    margin-right: 10px;
+}
+
+.nav-buttons a:hover{
+    background: rgba(255, 0, 0, 0.5);
+}
+    </style>
+</head>
+<body>
+  <div class="nav-buttons">
+    <a href="javascript:history.back()">&#8592; Back</a>
+    <a href="/ageselection"id ="home">&#8962; Home</a>
+</div>
+    <div class="container">
+        <h1>Let's Learn the Alphabet!</h1>
+        <div class="game-container">
+            <div class="instructions">
+                <p id="instruction-text">Listen to the letter and choose the correct option!</p>
+                <button id="listen-instructions" class="listen-btn">
+                    <i class="fas fa-volume-up"></i> Listen to Instructions
+                </button>
+            </div>
+            <div class="letter-display">
+                <h2 id="current-letter">A</h2>
+                <button id="speak-letter" class="listen-btn">
+                    <i class="fas fa-volume-up"></i> Listen to Letter
+                </button>
+            </div>
+            <div class="controls">
+                <button id="prev-btn">Previous</button>
+                <button id="next-btn">Next</button>
+            </div>
+            <div class="options-container">
+                <p class="options-instruction">Choose the correct letter:</p>
+                <div class="options" id="options-container">
+                    <!-- Options will be populated by JavaScript -->
+                </div>
+                <button id="listen-options" class="listen-btn">
+                    <i class="fas fa-volume-up"></i> Listen to Options
+                </button>
+            </div>
+            <div class="score">
+                <p>Score: <span id="score">0</span></p>
+            </div>
+        </div>
+    </div>
+    <script>
+        const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+let currentIndex = 0;
+let score = 0;
+let currentOptions = [];
+
+// DOM Elements
+const currentLetterElement = document.getElementById('current-letter');
+const optionsContainer = document.getElementById('options-container');
+const scoreElement = document.getElementById('score');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const speakLetterBtn = document.getElementById('speak-letter');
+const listenInstructionsBtn = document.getElementById('listen-instructions');
+const listenOptionsBtn = document.getElementById('listen-options');
+
+// Speech synthesis setup
+const synth = window.speechSynthesis;
+let speaking = false;
+
+// Instructions text
+const instructions = "Welcome to the Alphabet Learning Game! Listen to the letter and choose the correct option from the choices below. You'll get points for each correct answer!";
+
+// Initialize the game
+function initGame() {
+    updateLetter();
+    generateOptions();
+    updateScore();
+    // Speak welcome message after a short delay
+    setTimeout(() => {
+        speak(instructions);
+    }, 1000);
+}
+
+// Update the current letter display
+function updateLetter() {
+    currentLetterElement.textContent = alphabet[currentIndex];
+}
+
+// Generate options for the current letter
+function generateOptions() {
+    optionsContainer.innerHTML = '';
+    currentOptions = [];
+    
+    // Add the correct letter
+    currentOptions.push(alphabet[currentIndex]);
+    
+    // Add random letters (excluding the current letter)
+    while (currentOptions.length < 4) {
+        const randomLetter = alphabet[Math.floor(Math.random() * alphabet.length)];
+        if (!currentOptions.includes(randomLetter)) {
+            currentOptions.push(randomLetter);
+        }
+    }
+    
+    // Shuffle the options
+    currentOptions.sort(() => Math.random() - 0.5);
+    
+    // Create option buttons
+    currentOptions.forEach(letter => {
+        const button = document.createElement('div');
+        button.className = 'option';
+        button.textContent = letter;
+        button.addEventListener('click', () => checkAnswer(letter));
+        optionsContainer.appendChild(button);
+    });
+}
+
+// Text to speech function
+function speak(text, rate = 0.9) {
+    // Cancel any ongoing speech
+    synth.cancel();
+    
+    if (speaking) return;
+    
+    speaking = true;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = rate;
+    utterance.pitch = 1.1;
+    
+    utterance.onend = () => {
+        speaking = false;
+    };
+    
+    synth.speak(utterance);
+}
+
+// Speak the current letter
+function speakLetter() {
+    speak(alphabet[currentIndex], 0.7);
+}
+
+// Speak all options
+function speakOptions() {
+    const optionsText = "Your options are: " + currentOptions.join(', ');
+    speak(optionsText);
+}
+
+// Check if the selected answer is correct
+function checkAnswer(selectedLetter) {
+    const options = document.querySelectorAll('.option');
+    options.forEach(option => {
+        option.style.pointerEvents = 'none';
+        if (option.textContent === alphabet[currentIndex]) {
+            option.classList.add('correct');
+        } else if (option.textContent === selectedLetter) {
+            option.classList.add('wrong');
+        }
+    });
+    
+    if (selectedLetter === alphabet[currentIndex]) {
+        score += 10;
+        updateScore();
+        speak("Correct! Well done!");
+    } else {
+        speak("Not quite. The correct answer is " + alphabet[currentIndex]);
+    }
+    
+    setTimeout(() => {
+        nextLetter();
+    }, 2000);
+}
+
+// Move to the next letter
+function nextLetter() {
+    currentIndex = (currentIndex + 1) % alphabet.length;
+    updateLetter();
+    generateOptions();
+    speakLetter();
+}
+
+// Move to the previous letter
+function prevLetter() {
+    currentIndex = (currentIndex - 1 + alphabet.length) % alphabet.length;
+    updateLetter();
+    generateOptions();
+    speakLetter();
+}
+
+// Update the score display
+function updateScore() {
+    scoreElement.textContent = score;
+}
+
+// Event Listeners
+prevBtn.addEventListener('click', prevLetter);
+nextBtn.addEventListener('click', nextLetter);
+speakLetterBtn.addEventListener('click', speakLetter);
+listenInstructionsBtn.addEventListener('click', () => speak(instructions));
+listenOptionsBtn.addEventListener('click', speakOptions);
+
+// Initialize the game when the page loads
+initGame(); 
+    </script>
+</body>
+</html> 

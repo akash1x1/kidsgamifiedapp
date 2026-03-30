@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Adventure for Kids!</title>
+ <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #FFB6C1, #87CEEB);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('https://www.vhv.rs/file/max/6/65736_kids-background-png.png');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+}
+
+.game-box {
+    background-color: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+h1 {
+    color: #FF6B6B;
+    margin-bottom: 20px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.score-container {
+    font-size: 1.5em;
+    color: #4CAF50;
+    margin-bottom: 20px;
+}
+
+.problem-container {
+    background-color: #F8F9FA;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 2em;
+    color: #333;
+}
+
+.options-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.option {
+    width: 80px;
+    height: 80px;
+    border: none;
+    border-radius: 50%;
+    background-color: #FFD700;
+    color: white;
+    font-size: 1.5em;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.option:hover {
+    transform: scale(1.1);
+    background-color: #FFA500;
+}
+
+.feedback {
+    margin: 20px 0;
+    font-size: 1.2em;
+    min-height: 30px;
+}
+
+#startButton {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#startButton:hover {
+    transform: scale(1.05);
+    background-color: #45a049;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.correct {
+    animation: bounce 0.5s ease;
+    color: #4CAF50;
+}
+
+.incorrect {
+    color: #FF6B6B;
+}
+
+.nav-buttons {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.nav-buttons a {
+    text-decoration: none;
+    font-size: 20px;
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+#home{
+    margin-right: 10px;
+}
+
+.nav-buttons a:hover{
+    background: rgba(255, 0, 0, 0.5);
+}
+ </style>
+</head>
+<body>
+    <div class="nav-buttons">
+        <a href="javascript:history.back()">&#8592; Back</a>
+        <a href="/ageselection"id ="home">&#8962; Home</a>
+    </div>
+    <div class="container">
+        <div class="game-box">
+            <h1>🌟 Math Adventure 🌟</h1>
+            <div class="score-container">
+                <span>Score: </span>
+                <span id="score">0</span>
+            </div>
+            <div class="problem-container">
+                <div id="problem">Ready to start?</div>
+            </div>
+            <div class="options-container">
+                <button class="option" onclick="checkAnswer(1)"></button>
+                <button class="option" onclick="checkAnswer(2)"></button>
+                <button class="option" onclick="checkAnswer(3)"></button>
+            </div>
+            <div class="feedback" id="feedback"></div>
+            <button id="startButton" onclick="startGame()">Start Game!</button>
+        </div>
+    </div>
+    <script>let score = 0;
+        let currentProblem = null;
+        let correctAnswer = null;
+        let gameActive = false;
+        let speechSynthesis = window.speechSynthesis;
+        
+        function speak(text) {
+            speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            const voices = speechSynthesis.getVoices();
+            const childVoice = voices.find(voice => voice.name.includes('Child') || voice.name.includes('Kid'));
+            if (childVoice) {
+                utterance.voice = childVoice;
+            }
+            utterance.rate = 0.9;
+            utterance.pitch = 1.1;
+            speechSynthesis.speak(utterance);
+        }
+        
+        function generateProblem() {
+            const operations = ['+', '-'];
+            const operation = operations[Math.floor(Math.random() * operations.length)];
+            let num1, num2, answer;
+        
+            if (operation === '+') {
+                num1 = Math.floor(Math.random() * 10) + 1;
+                num2 = Math.floor(Math.random() * (20 - num1)) + 1;
+                answer = num1 + num2;
+            } else {
+                num1 = Math.floor(Math.random() * 10) + 10;
+                num2 = Math.floor(Math.random() * num1);
+                answer = num1 - num2;
+            }
+        
+            currentProblem = { num1, num2, operation, answer };
+            correctAnswer = answer;
+        
+            const options = [answer];
+            while (options.length < 3) {
+                let wrongAnswer = answer + (Math.floor(Math.random() * 5) - 2);
+                if (wrongAnswer >= 0 && !options.includes(wrongAnswer) && Math.abs(wrongAnswer - answer) <= 2) {
+                    options.push(wrongAnswer);
+                }
+            }
+            
+            for (let i = options.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [options[i], options[j]] = [options[j], options[i]];
+            }
+        
+            return options;
+        }
+        
+        function updateUI() {
+            const options = generateProblem();
+            document.getElementById('problem').textContent = `${currentProblem.num1} ${currentProblem.operation} ${currentProblem.num2} = ?`;
+        
+            const optionButtons = document.querySelectorAll('.option');
+            optionButtons.forEach((button, index) => {
+                button.textContent = options[index];
+                button.style.backgroundColor = '#FFD700';
+                button.disabled = false;
+            });
+        
+            document.getElementById('feedback').textContent = '';
+            document.getElementById('score').textContent = score;
+        
+            const operationText = currentProblem.operation === '+' ? 'plus' : 'minus';
+            const problemText = `${currentProblem.num1} ${operationText} ${currentProblem.num2} equals?`;
+            speak(problemText);
+        
+            setTimeout(() => {
+                const optionsText = `Your options are: ${options.join(', ')}`;
+                speak(optionsText);
+            }, 2000);
+        }
+        
+        function checkAnswer(selectedIndex) {
+            if (!gameActive) return;
+        
+            const options = document.querySelectorAll('.option');
+            const selectedAnswer = parseInt(options[selectedIndex - 1].textContent);
+            const feedback = document.getElementById('feedback');
+        
+            if (selectedAnswer === correctAnswer) {
+                score += 10;
+                feedback.textContent = '🌟 Great job! 🌟';
+                feedback.className = 'feedback correct';
+                options[selectedIndex - 1].style.backgroundColor = '#4CAF50';
+                speak('Great job! That is correct!');
+            } else {
+                feedback.textContent = 'Try again! 💪';
+                feedback.className = 'feedback incorrect';
+                options[selectedIndex - 1].style.backgroundColor = '#FF6B6B';
+                speak('That is not correct. Try again!');
+            }
+        
+            options.forEach(option => option.disabled = true);
+            setTimeout(() => {
+                updateUI();
+            }, 3000);
+        }
+        
+        function startGame() {
+            gameActive = true;
+            score = 0;
+            document.getElementById('startButton').style.display = 'none';
+            speak("Welcome to Math Adventure! Let's begin!");
+            setTimeout(() => {
+                updateUI();
+            }, 2000);
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const startButton = document.getElementById('startButton');
+            startButton.style.display = 'block';
+            speechSynthesis.getVoices();
+        });
+        </script>
+</body>
+</html>

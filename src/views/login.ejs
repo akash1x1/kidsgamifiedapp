@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <form action="/login" method="post">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - ABCmouse Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <style>/* General Styles */
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-image: url('https://thumbs.dreamstime.com/b/illustration-children-learn-something-paper-children-learn-alfabet-118302918.jpg' );
+        background-size: auto;
+          background-position: center;
+          /* background-attachment: fixed; */
+      }
+      
+      .auth-container {
+        background-color: rgb(255, 255, 255);
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+      }
+      
+      .auth-container h2 {
+        margin-bottom: 1.5rem;
+        color: #333;
+      }
+      
+      .form-group {
+        margin-bottom: 1rem;
+        text-align: left;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+      }
+      
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        padding-right: 10rem;
+        color: #555;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+      }
+      
+      .form-group input {
+        width: 100%;
+        padding: 0.2rem;
+    
+        border: 1px solid #fefefe;
+        border-radius: 5px;
+        font-size: 1rem;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+      }
+      
+      .cta-button {
+        width: 100%;
+        padding: 0.75rem;
+        background-color: #51ff00;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+        margin-top: 1rem;
+ font-family: 'Comic Sans MS', cursive, sans-serif;
+      }
+      
+      .cta-button:hover {
+        background-color: #51ff00;
+      }
+      
+      p {
+        margin-top: 1rem;
+        color: #555;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+      }
+      
+      a {
+        color: #ff6f61;
+        text-decoration: none;
+      }
+
+      h2{
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        font-size: 3vw;
+      }
+      
+      a:hover {
+        text-decoration: underline;
+      }
+#login-email{
+  border: solid black 1px;
+}
+#login-password{
+  border: solid black 1px;
+}
+      </style>
+    
+  <div class="auth-container">
+    <h2>Login</h2>
+    <form action="/login" method="POST">
+      <div class="form-group">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" name="password" required>
+      </div>
+      <button type="submit" class="cta-button">Login</button>
+    </form>
+    <p>Don't have an account? <a href="/sign">Register here</a>.</p>
+  </div>
+
+  <script src="script.js"></script>
+
+</form>
+</body>
+</html>

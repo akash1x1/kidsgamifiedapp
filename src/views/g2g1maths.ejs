@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Word Problems Game</title>
+  <style>/* General Styling */
+    body {
+        font-family: 'Comic Sans MS', cursive, sans-serif; /* Applying Comic Sans MS font */
+        background-image: url('https://static.vecteezy.com/system/resources/previews/003/521/235/original/empty-board-with-kids-and-math-objects-at-park-scene-free-vector.jpg');
+            background-size: contain;
+              background-position: center;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        position: relative; /* Required for absolute positioning of the home button */
+    }
+    
+    /* Home Button at Top Right Corner */
+    .home-button {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background-color: #FF6347;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 15px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        z-index: 10; /* Ensures the button is always above the content */
+    }
+    
+    .home-button:hover {
+        background-color: #FF4500;
+    }
+    
+    /* Game Container */
+    .game-container {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        width: 350px;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+    
+    /* Header Styling */
+    .header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+    
+    h1 {
+        font-size: 24px;
+        color: #FF6347;
+        font-weight: 600; /* Applying a heavier weight for emphasis */
+    }
+    
+    /* Score Styling */
+    .score {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: #333;
+    }
+    
+    /* Problem Styling */
+    .problem {
+        font-size: 20px;
+        margin-bottom: 20px;
+        font-weight: bold;
+        color: #4CAF50;
+    }
+    
+    /* Answer Buttons */
+    .answers {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .answer-button {
+        padding: 12px;
+        font-size: 18px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+    
+    .answer-button:hover {
+        background-color: #45a049;
+    }
+    
+    .answer-button:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+    
+    /* Game Controls */
+    .game-controls {
+        margin-top: 20px;
+    }
+    
+    button:disabled {
+        background-color: #ddd;
+        cursor: not-allowed;
+    }
+    
+    /* Feedback Styling */
+    #feedback {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+        text-transform: uppercase;
+    }
+    
+    /* Hover Effects */
+    .answer-button:active {
+        transform: scale(0.98);
+    }
+    
+    .game-container:hover {
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        transform: scale(1.03);
+    }
+    .nav-buttons {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.nav-buttons a {
+    text-decoration: none;
+    font-size: 20px;
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+#home{
+    margin-right: 10px;
+}
+
+.nav-buttons a:hover{
+    background: rgba(255, 0, 0, 0.5);
+}
+    
+    
+    </style>
+</head>
+<body>
+    
+    <div class="nav-buttons">
+        <a href="javascript:history.back()">&#8592; Back</a>
+        <a href="/ageselection"id ="home">&#8962; Home</a>
+    </div>
+    
+    <div class="game-container">
+        <div class="header">
+            <h1>Math Word Problem Game</h1>
+        </div>
+        <div class="score">
+            <p>Score: <span id="score">0</span></p>
+        </div>
+        <div class="problem">
+            <p id="problem-text">Loading problem...</p>
+        </div>
+        <div class="answers">
+            <button id="answer1" class="answer-button"></button>
+            <button id="answer2" class="answer-button"></button>
+            <button id="answer3" class="answer-button"></button>
+            <button id="answer4" class="answer-button"></button>
+        </div>
+        <div class="game-controls">
+            <button id="nextProblem" onclick="generateProblem()">Next Problem</button>
+        </div>
+        <div id="feedback"></div>
+    </div>
+
+    <script>
+        let score = 0;
+    let correctAnswer;
+    let currentProblem;
+    
+    // Array of math word problems with their solutions
+    const problems = [
+        {
+            problem: "Sophie has 12 apples. She buys 8 more. How many apples does she have now?",
+            answers: [18, 20, 22, 15],
+            correct: 20
+        },
+        {
+            problem: "John had 10 candies. He gave 4 to his friend. How many candies does he have left?",
+            answers: [5, 6, 7, 4],
+            correct: 6
+        },
+        {
+            problem: "A bus has 30 seats. 18 people are sitting on it. How many seats are empty?",
+            answers: [12, 10, 15, 18],
+            correct: 12
+        },
+        {
+            problem: "A farmer has 6 baskets with 10 apples each. How many apples does the farmer have in total?",
+            answers: [50, 60, 70, 80],
+            correct: 60
+        }
+    ];
+    
+    function generateProblem() {
+        // Pick a random problem from the array
+        currentProblem = problems[Math.floor(Math.random() * problems.length)];
+    
+        // Update the problem text
+        document.getElementById("problem-text").innerText = currentProblem.problem;
+    
+        // Shuffle answers
+        const shuffledAnswers = shuffleArray(currentProblem.answers);
+    
+        // Display the answers
+        document.getElementById('answer1').innerText = shuffledAnswers[0];
+        document.getElementById('answer2').innerText = shuffledAnswers[1];
+        document.getElementById('answer3').innerText = shuffledAnswers[2];
+        document.getElementById('answer4').innerText = shuffledAnswers[3];
+    
+        // Enable answer buttons
+        enableAnswers();
+    
+        // Reset feedback
+        document.getElementById("feedback").innerText = '';
+    }
+    
+    function checkAnswer(selectedAnswer) {
+        const selectedValue = parseInt(selectedAnswer.innerText);
+        
+        // Check if the selected answer is correct
+        if (selectedValue === currentProblem.correct) {
+            score++;
+            document.getElementById('score').innerText = score;
+            document.getElementById("feedback").innerText = 'Correct! Well done!';
+            document.getElementById("feedback").style.color = 'green';
+        } else {
+            document.getElementById("feedback").innerText = 'Oops! Try again!';
+            document.getElementById("feedback").style.color = 'red';
+        }
+    
+        // Disable all answer buttons
+        disableAnswers();
+    }
+    
+    function disableAnswers() {
+        const buttons = document.querySelectorAll('.answer-button');
+        buttons.forEach(button => button.disabled = true);
+    }
+    
+    function enableAnswers() {
+        const buttons = document.querySelectorAll('.answer-button');
+        buttons.forEach(button => button.disabled = false);
+    }
+    
+    document.querySelectorAll('.answer-button').forEach(button => {
+        button.addEventListener('click', function () {
+            checkAnswer(this);
+        });
+    });
+    
+    // Shuffle array for random answers
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+    
+    // Start the game with a random problem
+    generateProblem();
+    </script>
+
+</body>
+</html>
