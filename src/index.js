@@ -1,16 +1,18 @@
 const express = require("express");
 const app = express();
 const path = require("path");
-const ejs = require("ejs"); // Use EJS properly
+const ejs = require("ejs");
 const collection = require("./mongodb");
 
-app.use(express.json()); // Middleware to parse JSON
-app.use(express.urlencoded({ extended: true })); // Middleware to parse form data
+// Middleware
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-app.set("view engine", "ejs"); // Set EJS as the template engine
-app.set("views", path.join(__dirname, "views")); // Define views directory
-app.use(express.urlencoded({edxtended:false}))
+// View Engine
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
 
+// Routes
 app.get("/", (req, res) => {
     res.render("app");
 });
@@ -78,48 +80,45 @@ app.get("/g2g1read", (req, res) => {
 app.get("/g2g2read", (req, res) => {
     res.render("g2g2read");
 });
+
 app.get("/ageselection", (req, res) => {
     res.render("ageselection");
 });
 
-
+// SIGNUP
 app.post("/sign", async (req, res) => {
     try {
         const data = {
             username: req.body.username,
             email: req.body.email,
             password: req.body.password
-            
         };
 
         await collection.insertMany([data]);
         res.render("ageselection");
     } catch (error) {
-        console.error("Error inserting data:", error);
-        res.status(500).send("Internal Server Error");
+        console.error(error);
+        res.status(500).send("Error saving data");
     }
 });
 
+// LOGIN
 app.post("/login", async (req, res) => {
-try{
-    const check=await collection.findOne({name:req.body.name})
-if(check.password===req.body.password){
-    res.render("ageselection.ejs")
-
-}else{
-    res.send("Wrong Password")
-}
-
-
-  
-}catch{
-res.send("Wrong Details")
-}
-  
+    try {
+        const check = await collection.findOne({ username: req.body.username });
+        if (check && check.password === req.body.password) {
+            res.render("ageselection");
+        } else {
+            res.send("Wrong Password");
+        }
+    } catch (error) {
+        res.send("Wrong Details");
+    }
 });
 
+// ✅ IMPORTANT FOR RENDER
+const PORT = process.env.PORT || 3000;
 
-
-app.listen(3000, () => {
-    console.log("Server running on port 3000");
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
 });
